@@ -1,0 +1,22 @@
+{
+  "name": "SMART SHOPPING",
+  "short_name": "SMART SHOP",
+  "description": "Intelligente Familien-Einkaufsliste mit Angeboten und Preisvergleich",
+  "lang": "de-DE",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F8F5EE",
+  "theme_color": "#1E3A2B",
+  "categories": ["shopping", "food", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Einkaufsliste", "url": "./#/list" },
+    { "name": "Angebote", "url": "./#/offers" }
+  ]
+}

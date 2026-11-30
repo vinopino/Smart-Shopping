@@ -90,7 +90,7 @@ export const manualSource = {
   isConfigured: () => true,
   async fetch() {
     return {
-      offers: state.manualOffers.map((o) => normalizeOffer({ ...o, sourceName: 'Selbst erfasst' + (o.capturedBy ? ` von ${o.capturedBy}` : ''), fetchedAt: o.createdAt, regional: true }, this)).filter(Boolean),
+      offers: state.manualOffers.map((o) => normalizeOffer({ ...o, sourceName: o.imported ? 'edeka.de (übernommen, nur dieses Gerät)' : 'Selbst erfasst' + (o.capturedBy ? ` von ${o.capturedBy}` : ''), fetchedAt: o.createdAt, regional: true }, this)).filter(Boolean),
       fetchedAt: state.manualOffers[0]?.createdAt || null,
     };
   },

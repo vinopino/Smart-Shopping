@@ -1,6 +1,5 @@
-// EDEKA-Adapter: liest die öffentliche Angebotsseite eines Marktes (edeka.de/maerkte/<id>/angebote/)
-// Nur für private Nutzung. Der Parser arbeitet strukturtolerant (Überschriften, Anker, Bilder, Texte),
-// damit kleine Layout-Änderungen nicht sofort alles brechen.
+// EDEKA-Parser: wertet die Angebotsseite aus, die der Nutzer selbst in Safari geöffnet hat
+// (wird im Lesezeichen „SMART Import“ verwendet). Strukturtolerant: Überschriften, Anker, Bilder, Texte.
 
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', shy: '', euro: '€', auml: 'ä', ouml: 'ö', uuml: 'ü', Auml: 'Ä', Ouml: 'Ö', Uuml: 'Ü', szlig: 'ß', ndash: '–', mdash: '—', hellip: '…' };
 const decode = (s) => s.replace(/&(#x?[0-9a-f]+|\w+);/gi, (m, e) => {
@@ -127,24 +126,4 @@ export function parseEdekaOffers(html, { marketId, storeName = '', region = '' }
     });
   }
   return { offers: out, page, stats: { events: ev.length, candidates: byId.size, parsed: out.length } };
-}
-
-export async function fetchEdeka(marketId) {
-  if (!/^\d{4,8}$/.test(String(marketId))) throw new Error('Ungültige EDEKA-Markt-ID');
-  const headers = { 'Accept': 'text/html,application/xhtml+xml', 'Accept-Language': 'de-DE,de;q=0.9', 'User-Agent': 'Mozilla/5.0 (compatible; SmartShopping-Privat/1.0)' };
-  const [offRes, mktRes] = await Promise.all([
-    fetch(`https://www.edeka.de/maerkte/${marketId}/angebote/`, { headers }),
-    fetch(`https://www.edeka.de/maerkte/${marketId}/`, { headers }).catch(() => null),
-  ]);
-  if (!offRes.ok) throw new Error(`EDEKA antwortet mit HTTP ${offRes.status}`);
-  const html = await offRes.text();
-  let storeName = '', region = '';
-  if (mktRes?.ok) {
-    const mh = await mktRes.text();
-    const t = mh.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
-    storeName = clean(t).replace(/\s*[|–-]\s*EDEKA.*$/i, '').trim();
-    const plz = mh.match(/\b(2\d{4})\s+(Hamburg[\w\s-]*|[A-ZÄÖÜ][\wäöüß-]+)/);
-    if (plz) region = `${plz[1]} ${plz[2].trim()}`;
-  }
-  return { ...parseEdekaOffers(html, { marketId, storeName, region }), html };
 }

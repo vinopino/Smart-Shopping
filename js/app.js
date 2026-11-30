@@ -12,8 +12,9 @@ import * as Compare from './views/compare.js';
 import * as Family from './views/family.js';
 import * as Route from './views/route.js';
 import * as More from './views/more.js';
+import * as Import from './views/import.js';
 
-const ROUTES = { '': Dashboard, offers: Offers, list: List, compare: Compare, family: Family, join: Family, route: Route, more: More };
+const ROUTES = { '': Dashboard, offers: Offers, list: List, compare: Compare, family: Family, join: Family, route: Route, more: More, import: Import };
 const TABS = [
   { r: '', ic: 'home', t: 'Start' },
   { r: 'offers', ic: 'tag', t: 'Angebote' },

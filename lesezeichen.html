@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lesezeichen einrichten – SMART SHOPPING</title>
+  <meta name="theme-color" content="#F8F5EE">
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    main { max-width: 640px; padding-top: calc(env(safe-area-inset-top, 0px) + 18px); padding-bottom: 60px; }
+    ol.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; counter-reset: s; }
+    ol.steps li { background: var(--paper); border-radius: var(--r-lg); box-shadow: var(--shadow-1); padding: 16px 16px 16px 60px; position: relative; counter-increment: s; }
+    ol.steps li::before { content: counter(s); position: absolute; left: 16px; top: 15px; width: 30px; height: 30px; border-radius: 50%; background: var(--forest); color: #fff; font-weight: 800; display: grid; place-items: center; }
+    ol.steps strong { display: block; margin-bottom: 3px; }
+    textarea { width: 100%; height: 90px; border-radius: 12px; border: 1px solid var(--line); padding: 10px; font: 12px ui-monospace, Menlo, monospace; background: var(--paper); margin-top: 10px; }
+    .name { font-weight: 800; background: var(--sand); padding: 1px 7px; border-radius: 6px; white-space: nowrap; }
+  </style>
+</head>
+<body>
+<main>
+  <h1 class="page-title"><a class="icon-btn back" href="./#/offers" aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg></a>Lesezeichen einrichten</h1>
+  <p class="muted" style="margin-bottom:16px">Einmalig in <strong>Safari</strong> einrichten (nicht in der App vom Home-Bildschirm). Danach übernimmst du die Wochenangebote mit einem Tipp.</p>
+
+  <ol class="steps">
+    <li><strong>Code kopieren</strong>
+      <button class="btn block" id="copy" style="margin-top:8px">Code kopieren</button>
+      <textarea id="code" readonly aria-label="Lesezeichen-Code"></textarea>
+      <span class="small muted" id="copied"></span></li>
+    <li><strong>Lesezeichen anlegen</strong>Auf dieser Seite unten auf das <b>Teilen-Symbol</b> (Quadrat mit Pfeil) tippen → <b>Lesezeichen hinzufügen</b>. Als Namen <span class="name">SMART Import</span> eintragen → <b>Sichern</b>.</li>
+    <li><strong>Adresse durch den Code ersetzen</strong>Das <b>Buch-Symbol</b> (Lesezeichen) öffnen → <b>Bearbeiten</b> → auf <span class="name">SMART Import</span> tippen → das untere Feld mit der Adresse komplett leeren → lange tippen → <b>Einsetzen</b> → <b>Fertig</b>.</li>
+    <li><strong>Jede Woche: Angebote übernehmen</strong>
+      <a class="btn ghost block" id="edeka" style="margin:8px 0" target="_blank" rel="noopener">EDEKA-Angebotsseite öffnen</a>
+      Dort in die Adressleiste tippen, <span class="name">SMART</span> eintippen und unter „Lesezeichen“ auf <span class="name">SMART Import</span> tippen. Die App öffnet sich und fragt, ob die Angebote übernommen werden sollen.</li>
+  </ol>
+  <div class="banner info small" style="margin-top:16px"><p>Das Lesezeichen liest nur die Seite, die du gerade selbst ansiehst, und schickt keine eigenen Anfragen an EDEKA. Die übernommenen Angebote erscheinen danach auf allen deinen Geräten.</p></div>
+</main>
+<script type="module">
+  import { BOOKMARKLET_SRC } from './js/bookmarklet.js';
+  const app = location.href.replace(/lesezeichen\.html.*$/, '');
+  const code = 'javascript:' + encodeURIComponent(BOOKMARKLET_SRC.replace('__APP_URL__', app));
+  const ta = document.getElementById('code');
+  ta.value = code;
+  let id = '213207';
+  try { id = JSON.parse(localStorage.getItem('ss:edeka') || '""') || id; } catch {}
+  document.getElementById('edeka').href = `https://www.edeka.de/maerkte/${id}/angebote/`;
+  document.getElementById('copy').addEventListener('click', async () => {
+    const msg = document.getElementById('copied');
+    try { await navigator.clipboard.writeText(code); msg.textContent = '✓ Kopiert – weiter mit Schritt 2.'; }
+    catch { ta.focus(); ta.select(); ta.setSelectionRange(0, code.length); msg.textContent = 'Bitte den markierten Text lange antippen → Kopieren.'; }
+  });
+</script>
+</body>
+</html>

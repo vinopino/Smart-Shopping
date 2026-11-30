@@ -187,7 +187,8 @@ function sources(root) {
   const s = S.state.settings;
   const st = offerState.status;
   root.innerHTML = `${back('Datenquellen & Backend')}
-    <div class="banner info">${icon('info')}<p><strong>Woher kommen die Angebote?</strong>EDEKA-Angebote liest die App-Funktion auf Netlify direkt von der Angebotsseite deines Marktes auf edeka.de (für die private Nutzung, max. ca. 1× pro Stunde). Weitere Märkte folgen als eigene Bausteine. Zusätzlich kannst du Angebote aus Prospekten selbst erfassen. Preise werden nie erfunden.</p></div>
+    <div class="banner info">${icon('info')}<p><strong>Woher kommen die Angebote?</strong>Du öffnest die Angebotsseite deines Marktes in Safari und tippst auf das Lesezeichen „SMART Import“. Die App übernimmt die Angebote und speichert sie auf Netlify – damit sind sie auf allen Geräten und für die Familie sichtbar. EDEKA blockiert automatische Server-Abrufe; das respektieren wir. Preise werden nie erfunden.</p>
+    <a class="btn block" href="lesezeichen.html" style="margin-bottom:12px">${icon('link')}Lesezeichen einrichten</a></div>
     <div class="card">${st.map((x) => `<div class="kv"><span><strong>${esc(x.name)}</strong><br><small class="muted">${esc(x.message || '')}${x.fetchedAt ? ' · Stand ' + fmtDateTime(x.fetchedAt) : ''}</small></span>
       <span class="spill ${x.state === 'ok' ? 'ok' : x.state === 'cache' ? 'cache' : x.state === 'error' ? 'err' : 'off'}">${x.state === 'ok' ? x.count + ' aktiv' : x.state === 'off' ? 'nicht verbunden' : x.state === 'cache' ? 'Cache' : 'Fehler'}</span></div>`).join('')}</div>
 

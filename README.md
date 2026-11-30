@@ -41,18 +41,13 @@ backend/supabase/functions/offers/        Edge Function für Angebotsdaten (Anbi
 docs/                                     Einrichtung & Datenquellen
 ```
 
-## Veröffentlichen auf Netlify (nötig für Live-Angebote)
+## Veröffentlichen & Angebote übernehmen
 
-Die Angebote werden von einer kleinen Netlify-Funktion (`netlify/functions/offers.mjs`) serverseitig von edeka.de gelesen – der Browser darf fremde Seiten nicht direkt abrufen.
+Läuft auf Netlify (Repository verbinden, keine Einstellungen nötig). Die Funktion `netlify/functions/offers.mjs` speichert übernommene Angebote in Netlify Blobs, damit alle Geräte und Familienmitglieder sie sehen.
 
-1. Neues GitHub-Repository anlegen, den **Inhalt** dieses Ordners hochladen.
-2. Netlify → *Add new site → Import an existing project → GitHub* → Repository wählen. Build-Einstellungen leer lassen (kommen aus `netlify.toml`) → *Deploy*.
-3. Seite in Safari öffnen → Teilen → **Zum Home-Bildschirm**.
-4. Test der Funktion: `https://<deine-seite>.netlify.app/api/offers?edeka=213207&debug=1`
+**Angebote übernehmen:** EDEKA blockiert automatische Server-Abrufe (HTTP 403). Deshalb öffnest du die Angebotsseite deines Marktes selbst in Safari und tippst auf das Lesezeichen „SMART Import“ (Einrichtung: `lesezeichen.html` in der App). Das Lesezeichen liest nur die gerade angezeigte Seite und öffnet die App mit den Daten.
 
-Die EDEKA-Markt-ID ist auf **213207 (EDEKA Stöver, Traberweg 1)** voreingestellt und unter *Mehr → Datenquellen & Backend* änderbar. Antworten werden im Netlify-CDN ca. 1 Stunde zwischengespeichert, damit edeka.de nur selten abgerufen wird.
-
-Hinweis: Das automatische Auslesen ist nur für die private Nutzung gedacht; die App nicht öffentlich verbreiten. GitHub Pages allein reicht nur ohne Live-Angebote.
+Lesezeichen neu bauen nach Änderungen am Parser: `node tools/build-bookmarklet.mjs` (benötigt esbuild).
 
 ## Familienfunktion einrichten (einmalig, ca. 10 Min.)
 

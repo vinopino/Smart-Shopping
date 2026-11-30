@@ -91,12 +91,12 @@ export function offerCard(o, { compact = false } = {}) {
 export function noSourceBanner(status = []) {
   const be = status.find((s) => s.id === 'backend');
   const msg = !be || be.state === 'off'
-    ? (be?.message?.includes('Netlify') ? esc(be.message) : 'Es ist noch keine Live-Datenquelle für Prospektangebote verbunden. Deshalb werden keine Angebote angezeigt – wir erfinden keine Preise.')
+    ? (be?.message?.includes('Netlify') ? esc(be.message) : 'Es sind noch keine Angebote vorhanden. Übernimm sie mit einem Tipp aus der Angebotsseite deines Marktes – Preise werden nie erfunden.')
     : be.state === 'error' ? `Die Angebotsquelle ist gerade nicht erreichbar: ${esc(be.message)}`
     : be.state === 'ok' && !be.count ? (be.message ? esc(be.message) : 'Die Angebotsquelle hat für deine Region aktuell keine gültigen Angebote geliefert.') : '';
   if (!msg) return '';
   return `<div class="banner warn">${icon('info')}<div><strong>Keine Live-Angebote</strong><p>${msg}</p>
-    <div class="banner-actions"><button class="btn sm" data-nav="#/more/sources">Datenquelle einrichten</button><button class="btn sm ghost" data-act="capture-offer">Angebot aus Prospekt erfassen</button></div></div></div>`;
+    <div class="banner-actions"><a class="btn sm" href="lesezeichen.html">Angebote übernehmen – so geht’s</a><button class="btn sm ghost" data-act="capture-offer">Angebot aus Prospekt erfassen</button></div></div></div>`;
 }
 
 export const empty = (ic, title, text, action = '') =>

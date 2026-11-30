@@ -36,6 +36,10 @@ export function render(root, params) {
       <label class="toggle"><input type="checkbox" id="ofav" ${f.onlyFav ? 'checked' : ''}>Lieblingsangebote</label>
     </div>
     <div id="srcline" class="small muted" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px"></div>
+    ${!marketId || marketId === 'edeka' ? `<div class="card small" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
+      <span style="flex:1;min-width:200px">EDEKA-Angebote aktualisieren: Seite öffnen, dann Lesezeichen „SMART Import“ antippen.</span>
+      <a class="btn sm" href="https://www.edeka.de/maerkte/${esc(state.settings.edekaMarketId || '213207')}/angebote/" target="_blank" rel="noopener">${icon('refresh')}EDEKA-Seite öffnen</a>
+      <a class="btn sm ghost" href="lesezeichen.html">Lesezeichen einrichten</a></div>` : ''}
     <div id="obanner"></div>
     <div id="ores"></div>
     <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">

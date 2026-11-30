@@ -1,12 +1,12 @@
 // Service Worker: App-Shell offline verfügbar, Angebotsdaten immer frisch aus dem Netz
-const VERSION = 'ss-v1.1.0';
+const VERSION = 'ss-v1.2.0';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/core/config.js', 'js/core/util.js', 'js/core/db.js', 'js/core/store.js', 'js/core/smart.js',
   'js/offers/sources.js', 'js/offers/service.js', 'js/offers/pricing.js',
   'js/sync/supabase.js', 'js/ui/components.js', 'js/ui/forms.js',
   'js/views/dashboard.js', 'js/views/offers.js', 'js/views/list.js', 'js/views/compare.js',
-  'js/views/family.js', 'js/views/route.js', 'js/views/more.js',
+  'js/views/family.js', 'js/views/route.js', 'js/views/more.js', 'js/views/import.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
 ];
 

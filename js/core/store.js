@@ -222,6 +222,11 @@ export function addManualOffer(o) {
   recordPrice({ name: o.name, marketId: o.marketId, price: o.price, unitPrice: o.unitPrice, baseUnit: o.baseUnit, source: 'Prospekt (selbst erfasst)' }, false);
   emit('offers');
 }
+export function replaceImportedOffers(marketId, offers) {
+  state.manualOffers = state.manualOffers.filter((o) => !(o.imported && o.marketId === marketId))
+    .concat(offers.map((o) => ({ ...o, id: uid(), imported: true, createdAt: new Date().toISOString() })));
+  emit('offers');
+}
 export function removeManualOffer(id) { state.manualOffers = state.manualOffers.filter((o) => o.id !== id); emit('offers'); }
 
 // Für Remote-Sync: Änderungen von anderen Geräten einspielen (ohne Rück-Push)

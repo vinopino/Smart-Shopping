@@ -1,6 +1,6 @@
 // Zentrale Stammdaten der App – keine Angebots- oder Preisdaten!
 export const APP_NAME = 'SMART SHOPPING';
-export const APP_VERSION = '1.1.0';
+export const APP_VERSION = '1.2.0';
 
 // Supermärkte: neutrale Kürzel-Badges (keine Original-Logos, Markenrechte)
 export const MARKETS = [
